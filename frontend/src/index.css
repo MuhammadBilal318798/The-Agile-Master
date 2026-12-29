@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-plum: #2d1b3d;
+  --color-brand-berry: #831843;
+  --color-brand-pink: #ec4899;
+  --color-brand-magenta: #db2777;
+  --color-brand-coral: #fb7185;
+  --color-brand-yellow: #facc15;
+  --color-brand-amber: #f59e0b;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    color: #2d1b3d;
+    background-color: #fff8f3;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Subtle warm dot blueprint texture for Scrum workspace canvas */
+.bg-agile-dots {
+  background-image: radial-gradient(rgba(131, 24, 67, 0.09) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-agile-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(var(--float-rotate, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(var(--float-rotate, 0deg));
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(var(--float-rotate, 0deg));
+  }
+  50% {
+    transform: translateY(-6px) rotate(var(--float-rotate, 0deg));
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 5.5s ease-in-out infinite;
+}
+
+.btn-brand {
+  background-image: linear-gradient(135deg, #db2777 0%, #ec4899 52%, #f59e0b 100%);
+  color: #ffffff;
+  box-shadow: 0 7px 20px -6px rgba(219, 39, 119, 0.5);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-brand:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: 0 10px 24px -6px rgba(236, 72, 153, 0.55);
+  transform: translateY(-1px);
+}
+
+.btn-brand:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-brand:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
