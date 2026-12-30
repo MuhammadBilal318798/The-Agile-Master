@@ -23,6 +23,9 @@ const projectSchema = new mongoose.Schema(
       enum: ['Planning', 'Active', 'On Hold', 'Completed'],
       default: 'Planning'
     },
+    finishedAt: { type: Date, default: null },
+    history: { type: mongoose.Schema.Types.Mixed, select: false },
+    acknowledgedBy: { type: [String], select: false, default: [] },
     startDate: {
       type: Date,
       default: null

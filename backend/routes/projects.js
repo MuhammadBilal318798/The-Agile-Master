@@ -1,3 +1,4 @@
+const Sprint = require('../models/Sprint');
 const express = require('express');
 const mongoose = require('mongoose');
 const router = express.Router();
@@ -16,6 +17,11 @@ const populateProject = (query) =>
     .populate('developers', 'name email role skills');
 
 const isValidObjectId = (id) => mongoose.Types.ObjectId.isValid(id);
+
+const completion = require('../projectCompletion');
+router.get('/history', auth, completion.history);
+router.post('/:id/acknowledge', auth, completion.acknowledge);
+router.post('/:id/finish', auth, completion.byProject, completion.finish);
 
 // 1. CREATE A NEW PROJECT (Product Owner only)
 router.post('/', auth, async (req, res) => {
@@ -47,7 +53,8 @@ router.post('/', auth, async (req, res) => {
       return res.status(400).json({ message: 'Sprint duration must be between 1 and 4 weeks.' });
     }
 
-    const allowedStatuses = ['Planning', 'Active', 'On Hold', 'Completed'];
+    const allowedStatuses = ['Planning', 'Active', 'On Hold'];
+    if (status === 'Completed') return res.status(400).json({message: 'Use Finish Project after completing the backlog.'});
     const projectStatus = allowedStatuses.includes(status) ? status : 'Planning';
 
     const existingKey = await Project.findOne({
@@ -85,7 +92,7 @@ router.post('/', auth, async (req, res) => {
 // 2. GET PROJECTS FOR THE LOGGED-IN USER
 router.get('/', auth, async (req, res) => {
   try {
-    let filter = { organizationId: req.user.orgId };
+    let filter = { organizationId: req.user.orgId, finishedAt: null };
 
     if (req.user.role === 'Product Owner') {
       filter.productOwnerId = req.user.id;
@@ -101,14 +108,17 @@ router.get('/', auth, async (req, res) => {
     const projectIds = projects.map((proj) => proj._id);
     const counts = await BacklogItem.aggregate([
       { $match: { projectId: { $in: projectIds } } },
-      { $group: { _id: '$projectId', count: { $sum: 1 } } }
+      { $group: { _id: '$projectId', count: { $sum: 1 }, done: { $sum: { $cond: [{ $eq: ['$status', 'Done'] }, 1, 0] } } } }
     ]);
-    const countMap = new Map(counts.map((entry) => [entry._id.toString(), entry.count]));
-
-    const projectsWithCounts = projects.map((proj) => ({
-      ...proj.toObject(),
-      backlogCount: countMap.get(proj._id.toString()) || 0
-    }));
+    const countMap = new Map(counts.map(entry => [String(entry._id), entry]));
+    const open = new Set((await Sprint.distinct('projectId', {projectId: {$in: projectIds}, open: true})).map(String));
+    const projectsWithCounts = projects.map(proj => {
+      const {count = 0, done = 0} = countMap.get(proj.id) || {};
+      return {
+        ...proj.toObject(), backlogCount: count, doneCount: done,
+        finishBlocked: completion.reason(count, done, open.has(proj.id))
+      };
+    });
 
     res.json(projectsWithCounts);
   } catch (err) {
@@ -117,7 +127,7 @@ router.get('/', auth, async (req, res) => {
 });
 
 // 3. UPDATE PROJECT DETAILS (Owning Product Owner only)
-router.put('/:id', auth, async (req, res) => {
+router.put('/:id', auth, completion.byProject, async (req, res) => {
   try {
     if (req.user.role !== 'Product Owner') {
       return res.status(403).json({ message: 'Access denied. Product Owners only.' });
@@ -166,7 +176,7 @@ router.put('/:id', auth, async (req, res) => {
     }
 
     if (status !== undefined) {
-      const allowedStatuses = ['Planning', 'Active', 'On Hold', 'Completed'];
+      const allowedStatuses = ['Planning', 'Active', 'On Hold'];
       if (!allowedStatuses.includes(status)) {
         return res.status(400).json({ message: 'Invalid project status.' });
       }
@@ -201,7 +211,7 @@ router.put('/:id', auth, async (req, res) => {
 });
 
 // 4. DELETE A PROJECT (Owning Product Owner only)
-router.delete('/:id', auth, async (req, res) => {
+router.delete('/:id', auth, completion.byProject, async (req, res) => {
   try {
     if (req.user.role !== 'Product Owner') {
       return res.status(403).json({ message: 'Access denied. Product Owners only.' });
@@ -221,6 +231,8 @@ router.delete('/:id', auth, async (req, res) => {
     }
 
     await Promise.all([
+      require('../models/Retrospective').deleteMany({ projectId: project._id }),
+      Sprint.deleteMany({ projectId: project._id }),
       Notification.deleteMany({ projectId: project._id }),
       BacklogItem.deleteMany({ projectId: project._id })
     ]);
@@ -262,6 +274,7 @@ router.get('/:id/available-members', auth, async (req, res) => {
     // Fetch all other projects in the organization to determine workload
     const otherProjects = await Project.find({
       organizationId: req.user.orgId,
+      finishedAt: null,
       _id: { $ne: currentProject._id }
     }).select('name key scrumMasterId developers');
 
@@ -320,7 +333,7 @@ router.get('/:id/available-members', auth, async (req, res) => {
 });
 
 // 6. ASSIGN OR UPDATE PROJECT TEAM (Owning Product Owner only)
-router.put('/:id/team', auth, async (req, res) => {
+router.put('/:id/team', auth, completion.byProject, async (req, res) => {
   try {
     if (req.user.role !== 'Product Owner') {
       return res.status(403).json({ message: 'Access denied. Product Owners only.' });
@@ -337,6 +350,10 @@ router.put('/:id/team', auth, async (req, res) => {
 
     if (!project) {
       return res.status(404).json({ message: 'Project not found or you do not own this project.' });
+    }
+
+    if (await Sprint.exists({ projectId: project._id, open: true })) {
+      return res.status(409).json({message: 'Complete the sprint or cancel planning before changing the team.'});
     }
 
     const { scrumMasterId, developerIds } = req.body;

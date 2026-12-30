@@ -48,7 +48,7 @@ export default function CreateProjectModal({ isOpen, onClose, onSaved, project =
         name: project.name || '',
         key: project.key || '',
         description: project.description || '',
-        status: project.status || 'Planning',
+        status: project.status === 'Completed' ? 'Active' : project.status || 'Planning',
         startDate: formatDateForInput(project.startDate),
         targetEndDate: formatDateForInput(project.targetEndDate),
         sprintDurationWeeks: project.sprintDurationWeeks || 2
@@ -212,7 +212,7 @@ export default function CreateProjectModal({ isOpen, onClose, onSaved, project =
                 <option value="Planning">Planning</option>
                 <option value="Active">Active</option>
                 <option value="On Hold">On Hold</option>
-                <option value="Completed">Completed</option>
+
               </select>
             </div>
 

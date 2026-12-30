@@ -1,3 +1,5 @@
+import { FinishProject } from '../components/ProjectHistory';
+import { useRetro } from '../components/RetroHub';
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
@@ -63,6 +65,7 @@ export default function ProductBacklog({ user }) {
 
   const [project, setProject] = useState(null);
   const [items, setItems] = useState([]);
+  const {socket} = useRetro();
   const [canEdit, setCanEdit] = useState(false);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
@@ -120,7 +123,14 @@ export default function ProductBacklog({ user }) {
 
   useEffect(() => {
     fetchBacklog();
-  }, [fetchBacklog]);
+    const finished = id => { if (id === projectId) fetchBacklog(); };
+    socket?.on('projectFinished', finished);
+    socket?.on('backlogUpdated', finished);
+    return () => {
+      socket?.off('projectFinished', finished);
+      socket?.off('backlogUpdated', finished);
+    };
+  }, [fetchBacklog, socket, projectId]);
 
   const canReorder =
     canEdit &&
@@ -391,6 +401,14 @@ export default function ProductBacklog({ user }) {
               </section>
             )}
 
+            {canEdit && project && items.length > 0 && items.every(item => item.status === 'Done') && (
+              <div className="mb-5 p-4 bg-white border border-emerald-200 rounded-2xl">
+                <h2 className="font-bold text-emerald-800">All backlog items are complete</h2>
+                <FinishProject project={{ ...project, doneCount: items.length, backlogCount: items.length,
+                  finishBlocked: project.openSprint ? 'Complete the sprint or cancel the draft first.' : '' }}
+                  onRefresh={fetchBacklog} />
+              </div>
+            )}
             {/* Stats Row */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
               <div className="bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-slate-200/80 shadow-md shadow-slate-900/5 flex items-center justify-between">

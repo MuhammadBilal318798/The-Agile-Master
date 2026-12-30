@@ -1,3 +1,7 @@
+import { FinishProject, ProjectHistory } from '../components/ProjectHistory';
+import { useRetro } from '../components/RetroHub';
+import { RetroLinks } from '../components/RetroHub';
+const Progress = React.lazy(() => import('../components/Progress'));
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
@@ -73,6 +77,7 @@ export default function Dashboard({ user, setUser }) {
   const isProductOwner = user.role === 'Product Owner';
   const isOrgOwner = user.isOrgOwner ?? user.role === 'Product Owner';
 
+  const {socket} = useRetro();
   const [pendingMembers, setPendingMembers] = useState([]);
   const [projects, setProjects] = useState([]);
   const [notifications, setNotifications] = useState([]);
@@ -136,7 +141,20 @@ export default function Dashboard({ user, setUser }) {
     fetchPending();
     fetchProjects();
     fetchNotifications();
-  }, [fetchPending, fetchProjects, fetchNotifications]);
+    const refresh = () => { fetchProjects(); fetchNotifications(); };
+    const timer = setInterval(refresh, 15000);
+    socket?.on('projectFinished', refresh);
+    socket?.on('backlogUpdated', refresh);
+    socket?.on('connect', refresh);
+    window.addEventListener('focus', refresh);
+    return () => {
+      clearInterval(timer);
+      socket?.off('projectFinished', refresh);
+      socket?.off('backlogUpdated', refresh);
+      socket?.off('connect', refresh);
+      window.removeEventListener('focus', refresh);
+    };
+  }, [fetchPending, fetchProjects, fetchNotifications, socket]);
 
   const approveMember = async (id) => {
     try {
@@ -345,6 +363,8 @@ export default function Dashboard({ user, setUser }) {
           </div>
         </section>
 
+        <React.Suspense fallback={null}><Progress user={user} projects={projects} /></React.Suspense>
+        <RetroLinks />
         {/* Feedback Banners */}
         {feedback && (
           <div className="mb-6 p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold rounded-xl flex items-center justify-between shadow-sm">
@@ -477,6 +497,7 @@ export default function Dashboard({ user, setUser }) {
           />
         )}
 
+        <ProjectHistory />
         {/* Projects Section (All Roles) */}
         <div className="bg-white/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 shadow-lg shadow-slate-900/5 overflow-hidden mb-8">
           <div className="px-6 py-4 bg-gradient-to-r from-slate-50 via-white to-blue-50/70 border-b border-slate-200/70 flex flex-wrap justify-between items-center gap-3">
@@ -512,7 +533,7 @@ export default function Dashboard({ user, setUser }) {
                     <FolderKanban className="w-8 h-8" />
                   </div>
                   <p className="font-medium text-slate-600">
-                    No projects created yet. Create your first project and assemble a Scrum team.
+                    No open projects. Create a project or review Project History.
                   </p>
                   <button
                     type="button"
@@ -527,7 +548,7 @@ export default function Dashboard({ user, setUser }) {
                   </button>
                 </div>
               ) : (
-                <p>You have not been assigned to any projects yet.</p>
+                <p>You have no open project assignments.</p>
               )}
             </div>
           ) : (
@@ -673,7 +694,10 @@ export default function Dashboard({ user, setUser }) {
                         </div>
                       </div>
 
-                      {/* Project Card Actions */}
+                      {isProductOwner && <FinishProject project={project} onRefresh={fetchProjects} />}
+                      <button className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-blue-700 text-white px-4 py-2.5 text-sm font-bold hover:bg-blue-800 w-full" onClick={() => navigate(`/projects/${project._id}/sprint`)}>
+                        <LayoutDashboard size={16}/>{user.role === 'Scrum Master' ? 'Sprint Planning & Board' : isProductOwner ? 'Sprint Overview' : 'My Sprint'}
+                      </button>
                       {isProductOwner ? (
                         <div className="mt-5 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
                           <div className="flex flex-wrap items-center gap-2">

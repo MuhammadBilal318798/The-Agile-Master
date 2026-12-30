@@ -1,3 +1,5 @@
+const completion = require('../projectCompletion');
+const Sprint = require('../models/Sprint');
 const express = require('express');
 const mongoose = require('mongoose');
 const router = express.Router();
@@ -79,9 +81,9 @@ router.get('/project/:projectId', auth, async (req, res) => {
       .sort({ order: 1, createdAt: 1 });
 
     res.json({
-      project: access.project,
+      project: { ...access.project.toObject(), openSprint: Boolean(await Sprint.exists({projectId:access.project._id, open:true})) },
       items,
-      canEdit: access.isOwner
+      canEdit: access.isOwner && !access.project.finishedAt
     });
   } catch (err) {
     res.status(500).json({ message: err.message });
@@ -89,7 +91,7 @@ router.get('/project/:projectId', auth, async (req, res) => {
 });
 
 // 2. CREATE A BACKLOG ITEM (Owning Product Owner only)
-router.post('/project/:projectId', auth, async (req, res) => {
+router.post('/project/:projectId', auth, completion.byProject, async (req, res) => {
   try {
     const access = await getAccessibleProject(req.params.projectId, req.user, true);
     if (access.error) {
@@ -157,7 +159,7 @@ router.post('/project/:projectId', auth, async (req, res) => {
 });
 
 // 3. REORDER BACKLOG ITEMS FOR PRIORITIZATION (Owning Product Owner only)
-router.put('/project/:projectId/reorder', auth, async (req, res) => {
+router.put('/project/:projectId/reorder', auth, completion.byProject, async (req, res) => {
   try {
     const access = await getAccessibleProject(req.params.projectId, req.user, true);
     if (access.error) {
@@ -200,7 +202,7 @@ router.put('/project/:projectId/reorder', auth, async (req, res) => {
 });
 
 // 4. UPDATE A BACKLOG ITEM (Owning Product Owner only)
-router.put('/:id', auth, async (req, res) => {
+router.put('/:id', auth, completion.byItem, async (req, res) => {
   try {
     if (!isValidObjectId(req.params.id)) {
       return res.status(400).json({ message: 'Invalid backlog item ID.' });
@@ -216,6 +218,9 @@ router.put('/:id', auth, async (req, res) => {
     }
 
     const access = await getAccessibleProject(item.projectId, req.user, true);
+    if (!access.error && await Sprint.exists({projectId:item.projectId,open:true,'stories.id':String(item._id)})) {
+      return res.status(409).json({message:'Remove this item from sprint planning or complete the sprint first.'});
+    }
     if (access.error) {
       return res.status(access.error.status).json({ message: access.error.message });
     }
@@ -288,7 +293,7 @@ router.put('/:id', auth, async (req, res) => {
 });
 
 // 5. DELETE A BACKLOG ITEM (Owning Product Owner only)
-router.delete('/:id', auth, async (req, res) => {
+router.delete('/:id', auth, completion.byItem, async (req, res) => {
   try {
     if (!isValidObjectId(req.params.id)) {
       return res.status(400).json({ message: 'Invalid backlog item ID.' });
@@ -304,6 +309,9 @@ router.delete('/:id', auth, async (req, res) => {
     }
 
     const access = await getAccessibleProject(item.projectId, req.user, true);
+    if (!access.error && await Sprint.exists({projectId:item.projectId,open:true,'stories.id':String(item._id)})) {
+      return res.status(409).json({message:'Remove this item from sprint planning or complete the sprint first.'});
+    }
     if (access.error) {
       return res.status(access.error.status).json({ message: access.error.message });
     }
