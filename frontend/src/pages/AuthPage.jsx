@@ -37,25 +37,25 @@ const FEATURE_HIGHLIGHTS = [
     icon: ShieldCheck,
     title: 'Role-Based Scrum Workspace',
     description: 'Dedicated flows for Product Owners, Scrum Masters, and Developers.',
-    color: 'bg-pink-400/25 text-pink-100 border-pink-300/35'
+    color: 'bg-blue-400/20 text-blue-100 border-blue-300/35'
   },
   {
     icon: Users,
     title: 'Smart Team Assignment',
     description: 'See Ready vs Indulged members with automatic QA tester validation.',
-    color: 'bg-yellow-300/25 text-yellow-100 border-yellow-200/40'
+    color: 'bg-sky-300/20 text-sky-100 border-sky-200/40'
   },
   {
     icon: ListTodo,
     title: 'Prioritized Product Backlog',
     description: 'Craft user stories with acceptance criteria, priorities, and story points.',
-    color: 'bg-amber-300/25 text-amber-100 border-amber-200/35'
+    color: 'bg-indigo-300/20 text-indigo-100 border-indigo-200/35'
   },
   {
     icon: Bell,
     title: 'Instant Team Notifications',
     description: 'Keep every member updated the moment they join a new project.',
-    color: 'bg-fuchsia-300/25 text-fuchsia-100 border-fuchsia-200/35'
+    color: 'bg-cyan-300/20 text-cyan-100 border-cyan-200/35'
   }
 ];
 
@@ -132,13 +132,13 @@ export default function AuthPage({ setUser }) {
   return (
     <AgileBackground variant="auth">
       <div className="min-h-screen flex items-center justify-center px-4 py-10">
-        <div className="w-full max-w-5xl rounded-3xl bg-white/85 backdrop-blur-xl shadow-2xl shadow-pink-900/15 border border-white overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <div className="w-full max-w-5xl rounded-3xl bg-white/90 backdrop-blur-xl shadow-2xl shadow-slate-900/15 border border-white overflow-hidden grid grid-cols-1 lg:grid-cols-12">
           {/* Left Showcase Panel (Desktop) */}
-          <div className="hidden lg:flex lg:col-span-5 relative flex-col justify-between p-8 bg-gradient-to-br from-[#2D1B3D] via-[#9D174D] to-[#EC4899] text-white overflow-hidden">
+          <div className="hidden lg:flex lg:col-span-5 relative flex-col justify-between p-8 bg-gradient-to-br from-[#0F1F38] via-[#1E3A8A] to-[#0284C7] text-white overflow-hidden">
             {/* Subtle grid & glowing circles inside panel */}
             <div className="pointer-events-none absolute inset-0 bg-agile-grid-light" aria-hidden="true" />
-            <div className="pointer-events-none absolute -top-16 -right-16 w-60 h-60 rounded-full bg-yellow-300/35 blur-2xl" aria-hidden="true" />
-            <div className="pointer-events-none absolute -bottom-20 -left-12 w-60 h-60 rounded-full bg-amber-400/25 blur-2xl" aria-hidden="true" />
+            <div className="pointer-events-none absolute -top-16 -right-16 w-60 h-60 rounded-full bg-sky-400/30 blur-2xl" aria-hidden="true" />
+            <div className="pointer-events-none absolute -bottom-20 -left-12 w-60 h-60 rounded-full bg-blue-500/25 blur-2xl" aria-hidden="true" />
 
             {/* Decorative Scrum cycle arc */}
             <svg
@@ -147,26 +147,26 @@ export default function AuthPage({ setUser }) {
               fill="none"
               aria-hidden="true"
             >
-              <circle cx="100" cy="100" r="82" stroke="#FDE047" strokeWidth="8" strokeDasharray="18 14" />
-              <circle cx="100" cy="100" r="54" stroke="#FBCFE8" strokeWidth="5" />
+              <circle cx="100" cy="100" r="82" stroke="#7DD3FC" strokeWidth="8" strokeDasharray="18 14" />
+              <circle cx="100" cy="100" r="54" stroke="#BFDBFE" strokeWidth="5" />
             </svg>
 
             <div className="relative z-10">
               {/* Large Prominent Brand Logo */}
               <div className="mb-6">
-                <BrandLogo variant="full" className="w-full h-44 mx-auto ring-yellow-200/70" />
+                <BrandLogo variant="full" className="w-full h-44 mx-auto ring-sky-200/60" />
               </div>
 
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-yellow-300/20 border border-yellow-200/40 text-xs font-bold text-yellow-100 mb-3">
-                <Sparkles className="w-3.5 h-3.5 text-yellow-300" />
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-400/20 border border-sky-200/40 text-xs font-bold text-sky-100 mb-3">
+                <Sparkles className="w-3.5 h-3.5 text-sky-300" />
                 Plan • Build • Sprint • Ship
               </div>
 
               <h2 className="text-2xl font-extrabold leading-snug tracking-tight">
-                Run every sprint with energy and clarity.
+                Run every sprint with focus and clarity.
               </h2>
-              <p className="text-sm text-pink-100/85 mt-2 leading-relaxed">
-                Bring your Product Owners, Scrum Masters, and Developers into one bright Agile workspace.
+              <p className="text-sm text-blue-100/85 mt-2 leading-relaxed">
+                Bring your Product Owners, Scrum Masters, and Developers into one cohesive Agile workspace.
               </p>
             </div>
 
@@ -183,7 +183,7 @@ export default function AuthPage({ setUser }) {
                     </span>
                     <div>
                       <p className="text-xs font-bold text-white">{feature.title}</p>
-                      <p className="text-[11px] text-pink-100/80 mt-0.5 leading-snug">
+                      <p className="text-[11px] text-blue-100/80 mt-0.5 leading-snug">
                         {feature.description}
                       </p>
                     </div>
@@ -197,16 +197,16 @@ export default function AuthPage({ setUser }) {
           <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center bg-white/95">
             {/* Mobile / Tablet Large Logo */}
             <div className="lg:hidden mb-6 flex justify-center">
-              <BrandLogo variant="full" className="w-64 sm:w-72 h-40 sm:h-44 ring-pink-100" />
+              <BrandLogo variant="full" className="w-64 sm:w-72 h-40 sm:h-44 ring-blue-100" />
             </div>
 
             <div className="max-w-md w-full mx-auto">
               <div className="mb-6">
-                <div className="hidden lg:inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-pink-600 mb-1.5">
-                  <Zap className="w-3.5 h-3.5 text-amber-500" />
+                <div className="hidden lg:inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-blue-600 mb-1.5">
+                  <Zap className="w-3.5 h-3.5 text-sky-500" />
                   Welcome to The Agile Master
                 </div>
-                <h1 className="text-2xl font-extrabold text-[#2D1B3D] tracking-tight">
+                <h1 className="text-2xl font-extrabold text-[#0F1F38] tracking-tight">
                   {activeTab === 'login'
                     ? 'Sign in to your workspace'
                     : activeTab === 'reg-po'
@@ -223,7 +223,7 @@ export default function AuthPage({ setUser }) {
               </div>
 
               {/* Tabs */}
-              <div className="grid grid-cols-3 gap-1.5 bg-pink-50/90 p-1.5 rounded-xl mb-6 text-xs sm:text-sm border border-pink-100">
+              <div className="grid grid-cols-3 gap-1.5 bg-slate-100 p-1.5 rounded-xl mb-6 text-xs sm:text-sm border border-slate-200/80">
                 <button
                   type="button"
                   onClick={() => {
@@ -232,8 +232,8 @@ export default function AuthPage({ setUser }) {
                   }}
                   className={`py-2.5 rounded-lg font-bold transition-all cursor-pointer ${
                     activeTab === 'login'
-                      ? 'bg-gradient-to-r from-[#DB2777] via-[#EC4899] to-[#F59E0B] text-white shadow-md shadow-pink-500/25'
-                      : 'text-slate-600 hover:text-[#2D1B3D]'
+                      ? 'bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#0EA5E9] text-white shadow-md shadow-blue-500/25'
+                      : 'text-slate-600 hover:text-[#0F1F38]'
                   }`}
                 >
                   Login
@@ -246,8 +246,8 @@ export default function AuthPage({ setUser }) {
                   }}
                   className={`py-2.5 rounded-lg font-bold transition-all cursor-pointer ${
                     activeTab === 'reg-po'
-                      ? 'bg-gradient-to-r from-[#DB2777] via-[#EC4899] to-[#F59E0B] text-white shadow-md shadow-pink-500/25'
-                      : 'text-slate-600 hover:text-[#2D1B3D]'
+                      ? 'bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#0EA5E9] text-white shadow-md shadow-blue-500/25'
+                      : 'text-slate-600 hover:text-[#0F1F38]'
                   }`}
                 >
                   Create Org
@@ -260,8 +260,8 @@ export default function AuthPage({ setUser }) {
                   }}
                   className={`py-2.5 rounded-lg font-bold transition-all cursor-pointer ${
                     activeTab === 'reg-member'
-                      ? 'bg-gradient-to-r from-[#DB2777] via-[#EC4899] to-[#F59E0B] text-white shadow-md shadow-pink-500/25'
-                      : 'text-slate-600 hover:text-[#2D1B3D]'
+                      ? 'bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#0EA5E9] text-white shadow-md shadow-blue-500/25'
+                      : 'text-slate-600 hover:text-[#0F1F38]'
                   }`}
                 >
                   Join Org
@@ -282,51 +282,51 @@ export default function AuthPage({ setUser }) {
               <form onSubmit={handleSubmit} className="space-y-4">
                 {(activeTab === 'reg-po' || activeTab === 'reg-member') && (
                   <div>
-                    <label className="block text-xs font-bold text-[#2D1B3D] mb-1.5">
+                    <label className="block text-xs font-bold text-[#0F1F38] mb-1.5">
                       Full Name
                     </label>
                     <div className="relative">
-                      <Users className="w-4 h-4 text-pink-500 absolute left-3.5 top-3" />
+                      <Users className="w-4 h-4 text-blue-500 absolute left-3.5 top-3" />
                       <input
                         required
                         type="text"
                         name="name"
                         value={formData.name}
                         onChange={handleChange}
-                        className="w-full pl-10 pr-4 py-2.5 bg-amber-50/35 border border-pink-100 rounded-xl text-sm text-[#2D1B3D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-400/40 focus:border-pink-400 transition-all"
+                        className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-[#0F1F38] focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/35 focus:border-blue-500 transition-all"
                       />
                     </div>
                   </div>
                 )}
 
                 <div>
-                  <label className="block text-xs font-bold text-[#2D1B3D] mb-1.5">
+                  <label className="block text-xs font-bold text-[#0F1F38] mb-1.5">
                     Email Address
                   </label>
                   <div className="relative">
-                    <Mail className="w-4 h-4 text-pink-500 absolute left-3.5 top-3" />
+                    <Mail className="w-4 h-4 text-blue-500 absolute left-3.5 top-3" />
                     <input
                       required
                       type="email"
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
-                      className="w-full pl-10 pr-4 py-2.5 bg-amber-50/35 border border-pink-100 rounded-xl text-sm text-[#2D1B3D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-400/40 focus:border-pink-400 transition-all"
+                      className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-[#0F1F38] focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/35 focus:border-blue-500 transition-all"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#2D1B3D] mb-1.5">Password</label>
+                  <label className="block text-xs font-bold text-[#0F1F38] mb-1.5">Password</label>
                   <div className="relative">
-                    <Lock className="w-4 h-4 text-amber-500 absolute left-3.5 top-3" />
+                    <Lock className="w-4 h-4 text-sky-500 absolute left-3.5 top-3" />
                     <input
                       required
                       type="password"
                       name="password"
                       value={formData.password}
                       onChange={handleChange}
-                      className="w-full pl-10 pr-4 py-2.5 bg-amber-50/35 border border-pink-100 rounded-xl text-sm text-[#2D1B3D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-400/40 focus:border-pink-400 transition-all"
+                      className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-[#0F1F38] focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/35 focus:border-blue-500 transition-all"
                       placeholder="••••••••"
                     />
                   </div>
@@ -334,18 +334,18 @@ export default function AuthPage({ setUser }) {
 
                 {activeTab === 'reg-po' && (
                   <div>
-                    <label className="block text-xs font-bold text-[#2D1B3D] mb-1.5">
+                    <label className="block text-xs font-bold text-[#0F1F38] mb-1.5">
                       Organization Name
                     </label>
                     <div className="relative">
-                      <Briefcase className="w-4 h-4 text-amber-500 absolute left-3.5 top-3" />
+                      <Briefcase className="w-4 h-4 text-sky-500 absolute left-3.5 top-3" />
                       <input
                         required
                         type="text"
                         name="orgName"
                         value={formData.orgName}
                         onChange={handleChange}
-                        className="w-full pl-10 pr-4 py-2.5 bg-amber-50/35 border border-pink-100 rounded-xl text-sm text-[#2D1B3D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-400/40 focus:border-pink-400 transition-all"
+                        className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-[#0F1F38] focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/35 focus:border-blue-500 transition-all"
                       />
                     </div>
                   </div>
@@ -354,12 +354,12 @@ export default function AuthPage({ setUser }) {
                 {activeTab === 'reg-member' && (
                   <>
                     <div>
-                      <label className="block text-xs font-bold text-[#2D1B3D] mb-1.5">Role</label>
+                      <label className="block text-xs font-bold text-[#0F1F38] mb-1.5">Role</label>
                       <select
                         name="role"
                         value={formData.role}
                         onChange={handleChange}
-                        className="w-full px-3.5 py-2.5 bg-amber-50/35 border border-pink-100 rounded-xl text-sm text-[#2D1B3D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-400/40 focus:border-pink-400 transition-all"
+                        className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-[#0F1F38] focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/35 focus:border-blue-500 transition-all"
                       >
                         <option value="Developer">Developer</option>
                         <option value="Scrum Master">Scrum Master</option>
@@ -370,14 +370,14 @@ export default function AuthPage({ setUser }) {
                     {formData.role === 'Developer' && (
                       <div>
                         <div className="flex items-center justify-between mb-1.5">
-                          <label className="block text-xs font-bold text-[#2D1B3D]">
+                          <label className="block text-xs font-bold text-[#0F1F38]">
                             Specializations / Skills
                           </label>
-                          <span className="text-[11px] font-bold text-pink-600">
+                          <span className="text-[11px] font-bold text-blue-600">
                             {formData.skills.length} selected
                           </span>
                         </div>
-                        <div className="flex flex-wrap gap-1.5 p-3 bg-gradient-to-br from-pink-50/90 to-yellow-50/80 border border-pink-200/70 rounded-xl">
+                        <div className="flex flex-wrap gap-1.5 p-3 bg-gradient-to-br from-blue-50/80 to-sky-50/70 border border-blue-200/70 rounded-xl">
                           {DEVELOPER_SKILLS.map((skill) => {
                             const isSelected = formData.skills.includes(skill);
                             return (
@@ -387,8 +387,8 @@ export default function AuthPage({ setUser }) {
                                 onClick={() => toggleSkill(skill)}
                                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
                                   isSelected
-                                    ? 'bg-gradient-to-r from-[#DB2777] to-[#F59E0B] text-white border-transparent shadow-sm'
-                                    : 'bg-white text-slate-700 border-pink-200/70 hover:border-pink-400 hover:text-pink-700'
+                                    ? 'bg-gradient-to-r from-[#1D4ED8] to-[#0EA5E9] text-white border-transparent shadow-sm'
+                                    : 'bg-white text-slate-700 border-slate-200 hover:border-blue-400 hover:text-blue-700'
                                 }`}
                               >
                                 {isSelected && <Check className="w-3 h-3" />}
@@ -401,18 +401,18 @@ export default function AuthPage({ setUser }) {
                     )}
 
                     <div>
-                      <label className="block text-xs font-bold text-[#2D1B3D] mb-1.5">
+                      <label className="block text-xs font-bold text-[#0F1F38] mb-1.5">
                         Organization Join Code
                       </label>
                       <div className="relative">
-                        <Key className="w-4 h-4 text-amber-500 absolute left-3.5 top-3" />
+                        <Key className="w-4 h-4 text-sky-500 absolute left-3.5 top-3" />
                         <input
                           required
                           type="text"
                           name="joinCode"
                           value={formData.joinCode}
                           onChange={handleChange}
-                          className="w-full pl-10 pr-4 py-2.5 bg-amber-50/35 border border-pink-100 rounded-xl text-sm font-mono uppercase text-[#2D1B3D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-400/40 focus:border-pink-400 transition-all"
+                          className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-mono uppercase text-[#0F1F38] focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/35 focus:border-blue-500 transition-all"
                         />
                       </div>
                     </div>

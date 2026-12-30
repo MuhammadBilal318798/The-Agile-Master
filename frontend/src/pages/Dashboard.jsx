@@ -32,23 +32,23 @@ const API_BASE = 'http://localhost:5000/api';
 const QA_SKILL = 'QA / Software Tester';
 
 const STATUS_BADGE_STYLES = {
-  Planning: 'bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200',
+  Planning: 'bg-indigo-50 text-indigo-700 border-indigo-200',
   Active: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  'On Hold': 'bg-yellow-100 text-amber-800 border-yellow-300',
-  Completed: 'bg-pink-50 text-pink-700 border-pink-200'
+  'On Hold': 'bg-amber-50 text-amber-800 border-amber-200',
+  Completed: 'bg-sky-50 text-sky-700 border-sky-200'
 };
 
 const STATUS_STRIPE_STYLES = {
-  Planning: 'from-fuchsia-500 to-pink-500',
+  Planning: 'from-indigo-500 to-blue-500',
   Active: 'from-emerald-400 to-teal-500',
-  'On Hold': 'from-yellow-400 to-amber-500',
-  Completed: 'from-pink-500 to-amber-400'
+  'On Hold': 'from-amber-400 to-orange-500',
+  Completed: 'from-blue-600 to-sky-400'
 };
 
 const ROLE_AVATAR_STYLES = {
-  'Product Owner': 'from-[#DB2777] to-[#F59E0B]',
-  'Scrum Master': 'from-fuchsia-500 to-pink-500',
-  Developer: 'from-amber-400 to-rose-500'
+  'Product Owner': 'from-[#1D4ED8] to-[#0EA5E9]',
+  'Scrum Master': 'from-indigo-500 to-blue-600',
+  Developer: 'from-sky-500 to-teal-500'
 };
 
 const getInitials = (name = '') =>
@@ -237,17 +237,17 @@ export default function Dashboard({ user, setUser }) {
   return (
     <AgileBackground variant="app">
       {/* Brand Accent Bar */}
-      <div className="h-1.5 bg-gradient-to-r from-[#2D1B3D] via-[#EC4899] to-[#FACC15]" />
+      <div className="h-1.5 bg-gradient-to-r from-[#0F1F38] via-[#2563EB] to-[#38BDF8]" />
 
       {/* Glass Navbar */}
-      <nav className="bg-white/85 backdrop-blur-md border-b border-pink-100 px-4 sm:px-6 py-3 flex justify-between items-center sticky top-0 z-30 shadow-sm shadow-pink-900/5">
+      <nav className="bg-white/85 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 py-3 flex justify-between items-center sticky top-0 z-30 shadow-sm shadow-slate-900/5">
         <div className="flex items-center gap-3">
-          <BrandLogo variant="mark" className="w-11 h-11 ring-pink-200/80" />
+          <BrandLogo variant="mark" className="w-11 h-11 ring-blue-200/80" />
           <div className="flex items-center flex-wrap gap-2">
-            <span className="font-extrabold text-lg sm:text-xl text-[#2D1B3D] tracking-tight">
+            <span className="font-extrabold text-lg sm:text-xl text-[#0F1F38] tracking-tight">
               The Agile Master
             </span>
-            <span className="inline-flex items-center gap-1 bg-gradient-to-r from-pink-50 to-yellow-50 text-pink-700 border border-pink-200/80 px-2.5 py-0.5 rounded-full text-xs font-bold">
+            <span className="inline-flex items-center gap-1 bg-blue-50 text-blue-700 border border-blue-200/80 px-2.5 py-0.5 rounded-full text-xs font-bold">
               <Building2 className="w-3 h-3" />
               {user.orgName || 'Organization'}
             </span>
@@ -260,11 +260,11 @@ export default function Dashboard({ user, setUser }) {
               type="button"
               onClick={scrollToNotifications}
               title="Notifications"
-              className="relative p-2 text-slate-600 hover:text-pink-600 hover:bg-pink-50 rounded-xl transition-all cursor-pointer"
+              className="relative p-2 text-slate-600 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all cursor-pointer"
             >
               <Bell className="w-5 h-5" />
               {unreadCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 bg-gradient-to-r from-[#DB2777] to-[#F59E0B] text-white text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center shadow-sm">
+                <span className="absolute -top-0.5 -right-0.5 bg-gradient-to-r from-[#1D4ED8] to-[#0EA5E9] text-white text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center shadow-sm">
                   {unreadCount}
                 </span>
               )}
@@ -272,11 +272,11 @@ export default function Dashboard({ user, setUser }) {
           )}
           <div className="flex items-center gap-2.5">
             <div className="text-right hidden sm:block">
-              <p className="text-sm font-bold text-[#2D1B3D] leading-tight">{user.name}</p>
+              <p className="text-sm font-bold text-[#0F1F38] leading-tight">{user.name}</p>
               <p className="text-xs text-slate-500 flex items-center justify-end gap-1">
                 {user.role}
                 {isOrgOwner && (
-                  <span className="bg-yellow-100 text-amber-800 px-1.5 py-0.5 rounded text-[10px] font-bold">
+                  <span className="bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded text-[10px] font-bold">
                     Owner
                   </span>
                 )}
@@ -303,7 +303,7 @@ export default function Dashboard({ user, setUser }) {
       {/* Main Content */}
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-7">
         {/* Hero Welcome Banner */}
-        <section className="relative rounded-2xl overflow-hidden mb-7 p-6 sm:p-7 bg-gradient-to-r from-[#2D1B3D] via-[#BE185D] to-[#F59E0B] text-white shadow-xl shadow-pink-900/15">
+        <section className="relative rounded-2xl overflow-hidden mb-7 p-6 sm:p-7 bg-gradient-to-r from-[#0F1F38] via-[#1E3A8A] to-[#0284C7] text-white shadow-xl shadow-slate-900/15">
           <div className="pointer-events-none absolute inset-0 bg-agile-grid-light" aria-hidden="true" />
           <svg
             className="pointer-events-none absolute right-6 -bottom-10 w-52 h-52 opacity-20"
@@ -311,19 +311,19 @@ export default function Dashboard({ user, setUser }) {
             fill="none"
             aria-hidden="true"
           >
-            <circle cx="100" cy="100" r="80" stroke="#FDE047" strokeWidth="8" strokeDasharray="16 14" />
-            <circle cx="100" cy="100" r="52" stroke="#FBCFE8" strokeWidth="5" />
+            <circle cx="100" cy="100" r="80" stroke="#7DD3FC" strokeWidth="8" strokeDasharray="16 14" />
+            <circle cx="100" cy="100" r="52" stroke="#BFDBFE" strokeWidth="5" />
           </svg>
           <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-yellow-300/20 border border-yellow-200/35 text-[11px] font-bold text-yellow-100 mb-2">
-                <Sparkles className="w-3.5 h-3.5 text-yellow-300" />
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-400/20 border border-sky-200/35 text-[11px] font-bold text-sky-100 mb-2">
+                <Sparkles className="w-3.5 h-3.5 text-sky-300" />
                 {isOrgOwner ? 'Organization Owner Workspace' : `${user.role} Workspace`}
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
                 Welcome back, {user.name.split(' ')[0]}!
               </h1>
-              <p className="text-sm text-pink-100/90 mt-1">
+              <p className="text-sm text-blue-100/90 mt-1">
                 {isProductOwner
                   ? 'Manage your projects, assemble balanced Scrum teams, and prioritize your product backlogs.'
                   : 'Stay updated on project assignments and explore your team’s prioritized product backlog.'}
@@ -336,9 +336,9 @@ export default function Dashboard({ user, setUser }) {
                   setEditingProject(null);
                   setIsProjectModalOpen(true);
                 }}
-                className="shrink-0 inline-flex items-center justify-center gap-2 bg-yellow-300 text-[#2D1B3D] hover:bg-yellow-200 font-extrabold text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-pink-950/20 transition-all cursor-pointer"
+                className="shrink-0 inline-flex items-center justify-center gap-2 bg-white text-[#0F1F38] hover:bg-sky-50 font-extrabold text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-slate-950/20 transition-all cursor-pointer"
               >
-                <Plus className="w-4 h-4" />
+                <Plus className="w-4 h-4 text-blue-600" />
                 New Project
               </button>
             )}
@@ -383,72 +383,72 @@ export default function Dashboard({ user, setUser }) {
             isOrgOwner ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
           } gap-5 mb-8`}
         >
-          <div className="bg-white/90 backdrop-blur-sm p-5 rounded-2xl border border-pink-100/80 shadow-md shadow-pink-900/5 hover:-translate-y-0.5 transition-all">
+          <div className="bg-white/90 backdrop-blur-sm p-5 rounded-2xl border border-slate-200/80 shadow-md shadow-slate-900/5 hover:-translate-y-0.5 transition-all">
             <div className="flex justify-between items-start">
               <div>
                 <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                   Your Role
                 </p>
                 <div className="flex items-center flex-wrap gap-2 mt-1.5">
-                  <h3 className="text-lg font-extrabold text-[#2D1B3D]">{user.role}</h3>
+                  <h3 className="text-lg font-extrabold text-[#0F1F38]">{user.role}</h3>
                   {isOrgOwner && (
-                    <span className="bg-yellow-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                    <span className="bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded-full">
                       Org Owner
                     </span>
                   )}
                 </div>
               </div>
-              <span className="p-2.5 bg-gradient-to-br from-pink-500 to-rose-600 text-white rounded-xl shadow-sm">
+              <span className="p-2.5 bg-gradient-to-br from-blue-600 to-indigo-600 text-white rounded-xl shadow-sm">
                 <LayoutDashboard className="w-5 h-5" />
               </span>
             </div>
           </div>
 
-          <div className="bg-white/90 backdrop-blur-sm p-5 rounded-2xl border border-amber-100/80 shadow-md shadow-amber-900/5 hover:-translate-y-0.5 transition-all">
+          <div className="bg-white/90 backdrop-blur-sm p-5 rounded-2xl border border-slate-200/80 shadow-md shadow-slate-900/5 hover:-translate-y-0.5 transition-all">
             <div className="flex justify-between items-start">
               <div>
                 <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                   Organization
                 </p>
-                <h3 className="text-lg font-extrabold text-[#2D1B3D] mt-1.5">
+                <h3 className="text-lg font-extrabold text-[#0F1F38] mt-1.5">
                   {user.orgName || 'N/A'}
                 </h3>
               </div>
-              <span className="p-2.5 bg-gradient-to-br from-emerald-400 to-teal-500 text-white rounded-xl shadow-sm">
+              <span className="p-2.5 bg-gradient-to-br from-emerald-500 to-teal-500 text-white rounded-xl shadow-sm">
                 <Users className="w-5 h-5" />
               </span>
             </div>
           </div>
 
-          <div className="bg-white/90 backdrop-blur-sm p-5 rounded-2xl border border-fuchsia-100/80 shadow-md shadow-fuchsia-900/5 hover:-translate-y-0.5 transition-all">
+          <div className="bg-white/90 backdrop-blur-sm p-5 rounded-2xl border border-slate-200/80 shadow-md shadow-slate-900/5 hover:-translate-y-0.5 transition-all">
             <div className="flex justify-between items-start">
               <div>
                 <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                   {isProductOwner ? 'My Projects' : 'Assigned Projects'}
                 </p>
-                <h3 className="text-2xl font-extrabold text-[#2D1B3D] mt-1">{projects.length}</h3>
+                <h3 className="text-2xl font-extrabold text-[#0F1F38] mt-1">{projects.length}</h3>
               </div>
-              <span className="p-2.5 bg-gradient-to-br from-fuchsia-500 to-pink-600 text-white rounded-xl shadow-sm">
+              <span className="p-2.5 bg-gradient-to-br from-sky-500 to-blue-600 text-white rounded-xl shadow-sm">
                 <FolderKanban className="w-5 h-5" />
               </span>
             </div>
           </div>
 
           {isOrgOwner && (
-            <div className="bg-white/90 backdrop-blur-sm p-5 rounded-2xl border border-yellow-200/80 shadow-md shadow-amber-900/5 hover:-translate-y-0.5 transition-all">
+            <div className="bg-white/90 backdrop-blur-sm p-5 rounded-2xl border border-blue-200/80 shadow-md shadow-slate-900/5 hover:-translate-y-0.5 transition-all">
               <div className="flex justify-between items-start">
                 <div>
                   <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                     Team Join Code
                   </p>
                   <div className="flex items-center gap-2 mt-1.5">
-                    <h3 className="text-lg font-mono font-extrabold text-[#DB2777] bg-yellow-50 border border-yellow-300 px-2.5 py-0.5 rounded-lg tracking-wider">
+                    <h3 className="text-lg font-mono font-extrabold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-lg tracking-wider">
                       {user.joinCode || '—'}
                     </h3>
                     {user.joinCode && (
                       <button
                         onClick={copyJoinCode}
-                        className="p-1.5 text-slate-400 hover:text-pink-600 hover:bg-pink-50 rounded-lg transition-colors cursor-pointer"
+                        className="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer"
                         title="Copy Join Code"
                       >
                         <Copy className="w-4 h-4" />
@@ -459,7 +459,7 @@ export default function Dashboard({ user, setUser }) {
                     <span className="text-xs font-semibold text-emerald-600">Copied!</span>
                   )}
                 </div>
-                <span className="p-2.5 bg-gradient-to-br from-yellow-400 to-amber-500 text-white rounded-xl shadow-sm">
+                <span className="p-2.5 bg-gradient-to-br from-[#0F1F38] to-blue-700 text-white rounded-xl shadow-sm">
                   <Key className="w-5 h-5" />
                 </span>
               </div>
@@ -478,14 +478,14 @@ export default function Dashboard({ user, setUser }) {
         )}
 
         {/* Projects Section (All Roles) */}
-        <div className="bg-white/90 backdrop-blur-sm rounded-2xl border border-pink-100/80 shadow-lg shadow-pink-900/5 overflow-hidden mb-8">
-          <div className="px-6 py-4 bg-gradient-to-r from-pink-50/90 via-white to-yellow-50/90 border-b border-pink-100/70 flex flex-wrap justify-between items-center gap-3">
-            <h2 className="font-extrabold text-[#2D1B3D] flex items-center gap-2.5">
-              <span className="p-1.5 bg-pink-100 text-[#DB2777] rounded-lg">
+        <div className="bg-white/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 shadow-lg shadow-slate-900/5 overflow-hidden mb-8">
+          <div className="px-6 py-4 bg-gradient-to-r from-slate-50 via-white to-blue-50/70 border-b border-slate-200/70 flex flex-wrap justify-between items-center gap-3">
+            <h2 className="font-extrabold text-[#0F1F38] flex items-center gap-2.5">
+              <span className="p-1.5 bg-blue-100 text-blue-700 rounded-lg">
                 <FolderKanban className="w-4 h-4" />
               </span>
               {isProductOwner ? 'My Projects' : 'My Assigned Projects'}
-              <span className="bg-gradient-to-r from-pink-100 to-yellow-100 text-[#BE185D] text-xs font-bold px-2.5 py-0.5 rounded-full">
+              <span className="bg-blue-50 text-blue-700 border border-blue-100 text-xs font-bold px-2.5 py-0.5 rounded-full">
                 {projects.length}
               </span>
             </h2>
@@ -508,7 +508,7 @@ export default function Dashboard({ user, setUser }) {
             <div className="p-12 text-center text-slate-500 text-sm">
               {isProductOwner ? (
                 <div className="flex flex-col items-center gap-3">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-100 to-yellow-100 text-[#DB2777] flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-100 to-sky-100 text-blue-700 flex items-center justify-center">
                     <FolderKanban className="w-8 h-8" />
                   </div>
                   <p className="font-medium text-slate-600">
@@ -544,9 +544,9 @@ export default function Dashboard({ user, setUser }) {
                 return (
                   <div
                     key={project._id}
-                    className="border border-pink-100/90 rounded-2xl overflow-hidden flex flex-col justify-between bg-white shadow-sm hover:shadow-lg hover:shadow-pink-900/10 hover:border-pink-200 hover:-translate-y-0.5 transition-all"
+                    className="border border-slate-200/90 rounded-2xl overflow-hidden flex flex-col justify-between bg-white shadow-sm hover:shadow-lg hover:shadow-slate-900/10 hover:border-blue-200 hover:-translate-y-0.5 transition-all"
                   >
-                    {/* Colorful Status Top Bar */}
+                    {/* Status Top Bar */}
                     <div
                       className={`h-1.5 bg-gradient-to-r ${
                         STATUS_STRIPE_STYLES[project.status] || STATUS_STRIPE_STYLES.Planning
@@ -559,10 +559,10 @@ export default function Dashboard({ user, setUser }) {
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
                             <div className="flex items-center flex-wrap gap-2">
-                              <span className="font-mono text-[11px] font-bold bg-[#2D1B3D] text-yellow-200 px-2 py-0.5 rounded-md">
+                              <span className="font-mono text-[11px] font-bold bg-[#0F1F38] text-sky-200 px-2 py-0.5 rounded-md">
                                 {project.key}
                               </span>
-                              <h3 className="font-extrabold text-[#2D1B3D] text-base truncate">
+                              <h3 className="font-extrabold text-[#0F1F38] text-base truncate">
                                 {project.name}
                               </h3>
                             </div>
@@ -584,13 +584,13 @@ export default function Dashboard({ user, setUser }) {
 
                         {/* Meta Info */}
                         <div className="flex flex-wrap items-center gap-3 mt-3 text-[11px] font-medium text-slate-500">
-                          <span className="inline-flex items-center gap-1 bg-yellow-50 px-2 py-1 rounded-lg border border-yellow-200/70">
-                            <Clock className="w-3.5 h-3.5 text-amber-500" />
+                          <span className="inline-flex items-center gap-1 bg-slate-50 px-2 py-1 rounded-lg border border-slate-200/80">
+                            <Clock className="w-3.5 h-3.5 text-sky-500" />
                             {project.sprintDurationWeeks || 2}-week sprints
                           </span>
                           {(startLabel || endLabel) && (
-                            <span className="inline-flex items-center gap-1 bg-pink-50/70 px-2 py-1 rounded-lg border border-pink-100">
-                              <Calendar className="w-3.5 h-3.5 text-pink-500" />
+                            <span className="inline-flex items-center gap-1 bg-blue-50/60 px-2 py-1 rounded-lg border border-blue-100">
+                              <Calendar className="w-3.5 h-3.5 text-blue-500" />
                               {startLabel || 'TBD'} → {endLabel || 'TBD'}
                             </span>
                           )}
@@ -601,7 +601,7 @@ export default function Dashboard({ user, setUser }) {
                           {!isProductOwner && project.productOwnerId && (
                             <div className="flex items-center justify-between text-xs">
                               <span className="text-slate-500 font-semibold">Product Owner</span>
-                              <span className="font-bold text-[#2D1B3D]">
+                              <span className="font-bold text-[#0F1F38]">
                                 {project.productOwnerId.name}
                               </span>
                             </div>
@@ -609,11 +609,11 @@ export default function Dashboard({ user, setUser }) {
 
                           <div className="flex items-center justify-between text-xs">
                             <span className="text-slate-500 font-semibold flex items-center gap-1.5">
-                              <ShieldCheck className="w-3.5 h-3.5 text-[#DB2777]" />
+                              <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
                               Scrum Master
                             </span>
                             {project.scrumMasterId ? (
-                              <span className="font-bold text-[#2D1B3D]">
+                              <span className="font-bold text-[#0F1F38]">
                                 {project.scrumMasterId.name}
                               </span>
                             ) : (
@@ -624,7 +624,7 @@ export default function Dashboard({ user, setUser }) {
                           <div>
                             <div className="flex items-center justify-between text-xs mb-1.5">
                               <span className="text-slate-500 font-semibold flex items-center gap-1.5">
-                                <Users className="w-3.5 h-3.5 text-amber-500" />
+                                <Users className="w-3.5 h-3.5 text-sky-600" />
                                 Developers ({project.developers?.length || 0})
                               </span>
                               {hasTeam && (
@@ -651,7 +651,7 @@ export default function Dashboard({ user, setUser }) {
                                       className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
                                         isQa
                                           ? 'bg-teal-50 text-teal-700 border-teal-200'
-                                          : 'bg-pink-50/70 text-[#2D1B3D] border-pink-100'
+                                          : 'bg-slate-50 text-[#0F1F38] border-slate-200'
                                       }`}
                                     >
                                       {dev.name}
@@ -682,7 +682,7 @@ export default function Dashboard({ user, setUser }) {
                               onClick={() => setTeamProject(project)}
                               className={`inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-xl transition-all cursor-pointer ${
                                 hasTeam
-                                  ? 'bg-pink-50 text-[#BE185D] border border-pink-200 hover:bg-pink-100'
+                                  ? 'bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100'
                                   : 'btn-brand'
                               }`}
                             >
@@ -715,7 +715,7 @@ export default function Dashboard({ user, setUser }) {
                                 setIsProjectModalOpen(true);
                               }}
                               title="Edit Project"
-                              className="p-2 text-slate-400 hover:text-pink-600 hover:bg-pink-50 rounded-xl transition-colors cursor-pointer"
+                              className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-colors cursor-pointer"
                             >
                               <Pencil className="w-4 h-4" />
                             </button>
@@ -734,12 +734,12 @@ export default function Dashboard({ user, setUser }) {
                           <button
                             type="button"
                             onClick={() => navigate(`/projects/${project._id}/backlog`)}
-                            className="inline-flex items-center gap-1.5 bg-gradient-to-r from-pink-50 to-yellow-50 hover:from-pink-100 hover:to-yellow-100 text-[#BE185D] border border-pink-200 text-xs font-bold px-3.5 py-2 rounded-xl transition-all cursor-pointer"
+                            className="inline-flex items-center gap-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold px-3.5 py-2 rounded-xl transition-all cursor-pointer"
                           >
                             <ListTodo className="w-3.5 h-3.5" />
                             View Product Backlog
                             {project.backlogCount > 0 && (
-                              <span className="ml-0.5 bg-yellow-200 text-amber-900 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">
+                              <span className="ml-0.5 bg-blue-200 text-blue-900 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">
                                 {project.backlogCount}
                               </span>
                             )}
@@ -756,10 +756,10 @@ export default function Dashboard({ user, setUser }) {
 
         {/* Pending Approvals Section (Only for Organization Owner) */}
         {isOrgOwner && (
-          <div className="bg-white/90 backdrop-blur-sm rounded-2xl border border-yellow-200/70 shadow-lg shadow-amber-900/5 overflow-hidden">
-            <div className="px-6 py-4 bg-gradient-to-r from-yellow-50/90 via-white to-pink-50/70 border-b border-yellow-100 flex justify-between items-center">
-              <h2 className="font-extrabold text-[#2D1B3D] flex items-center gap-2.5">
-                <span className="p-1.5 bg-yellow-100 text-amber-700 rounded-lg">
+          <div className="bg-white/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 shadow-lg shadow-slate-900/5 overflow-hidden">
+            <div className="px-6 py-4 bg-gradient-to-r from-slate-50 via-white to-blue-50/70 border-b border-slate-200/70 flex justify-between items-center">
+              <h2 className="font-extrabold text-[#0F1F38] flex items-center gap-2.5">
+                <span className="p-1.5 bg-blue-100 text-blue-700 rounded-lg">
                   <Users className="w-4 h-4" />
                 </span>
                 Pending Member Approvals
@@ -767,7 +767,7 @@ export default function Dashboard({ user, setUser }) {
               <span
                 className={`text-xs font-bold px-2.5 py-1 rounded-full ${
                   pendingMembers.length > 0
-                    ? 'bg-yellow-100 text-amber-800 border border-yellow-200'
+                    ? 'bg-blue-50 text-blue-700 border border-blue-200'
                     : 'bg-slate-100 text-slate-600'
                 }`}
               >
@@ -778,17 +778,17 @@ export default function Dashboard({ user, setUser }) {
             {pendingMembers.length === 0 ? (
               <div className="p-8 text-center text-slate-500 text-sm">
                 No pending requests right now. Share your Join Code{' '}
-                <span className="font-mono font-bold text-[#DB2777] bg-yellow-50 border border-yellow-200 px-2 py-0.5 rounded-md">
+                <span className="font-mono font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">
                   {user.joinCode}
                 </span>{' '}
                 with your team!
               </div>
             ) : (
-              <div className="divide-y divide-pink-50">
+              <div className="divide-y divide-slate-100">
                 {pendingMembers.map((member) => (
                   <div
                     key={member._id}
-                    className="px-6 py-4 flex items-center justify-between hover:bg-pink-50/40 transition-colors"
+                    className="px-6 py-4 flex items-center justify-between hover:bg-blue-50/40 transition-colors"
                   >
                     <div className="min-w-0 pr-4 flex items-start gap-3">
                       <div
@@ -799,10 +799,10 @@ export default function Dashboard({ user, setUser }) {
                         {getInitials(member.name)}
                       </div>
                       <div className="min-w-0">
-                        <p className="font-bold text-[#2D1B3D] text-sm">{member.name}</p>
+                        <p className="font-bold text-[#0F1F38] text-sm">{member.name}</p>
                         <p className="text-xs text-slate-500">
                           {member.email} •{' '}
-                          <span className="text-[#DB2777] font-semibold">{member.role}</span>
+                          <span className="text-blue-600 font-semibold">{member.role}</span>
                         </p>
                         {member.role === 'Developer' && member.skills?.length > 0 && (
                           <div className="flex flex-wrap gap-1.5 mt-2">
@@ -812,7 +812,7 @@ export default function Dashboard({ user, setUser }) {
                                 className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border ${
                                   skill === QA_SKILL
                                     ? 'bg-teal-50 text-teal-700 border-teal-200'
-                                    : 'bg-pink-50 text-pink-700 border-pink-200'
+                                    : 'bg-blue-50 text-blue-700 border-blue-200'
                                 }`}
                               >
                                 {skill}
@@ -858,17 +858,17 @@ export default function Dashboard({ user, setUser }) {
 
       {/* Delete Project Confirmation Modal */}
       {deletingProject && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#2D1B3D]/55 backdrop-blur-xs p-4">
-          <div className="bg-white rounded-2xl shadow-2xl border border-pink-100 max-w-md w-full p-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F1F38]/55 backdrop-blur-xs p-4">
+          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full p-6">
             <div className="flex items-start gap-3">
               <span className="p-2.5 bg-rose-100 text-rose-600 rounded-xl shrink-0">
                 <Trash2 className="w-5 h-5" />
               </span>
               <div>
-                <h3 className="font-extrabold text-[#2D1B3D] text-base">Delete Project</h3>
+                <h3 className="font-extrabold text-[#0F1F38] text-base">Delete Project</h3>
                 <p className="text-sm text-slate-600 mt-1">
                   Are you sure you want to delete{' '}
-                  <span className="font-bold text-[#2D1B3D]">{deletingProject.name}</span>? This
+                  <span className="font-bold text-[#0F1F38]">{deletingProject.name}</span>? This
                   action cannot be undone.
                 </p>
               </div>

@@ -31,14 +31,14 @@ const API_BASE = 'http://localhost:5000/api/backlog';
 
 const PRIORITY_STYLES = {
   High: 'bg-rose-50 text-rose-700 border-rose-200',
-  Medium: 'bg-yellow-100 text-amber-800 border-yellow-300',
-  Low: 'bg-pink-50 text-pink-700 border-pink-200'
+  Medium: 'bg-amber-50 text-amber-800 border-amber-200',
+  Low: 'bg-sky-50 text-sky-700 border-sky-200'
 };
 
 const PRIORITY_BAR_COLORS = {
   High: 'bg-rose-500',
-  Medium: 'bg-yellow-400',
-  Low: 'bg-pink-400'
+  Medium: 'bg-amber-400',
+  Low: 'bg-sky-400'
 };
 
 const PRIORITY_RANK = { High: 0, Medium: 1, Low: 2 };
@@ -237,33 +237,33 @@ export default function ProductBacklog({ user }) {
   return (
     <AgileBackground variant="app">
       {/* Brand Accent Bar */}
-      <div className="h-1.5 bg-gradient-to-r from-[#2D1B3D] via-[#EC4899] to-[#FACC15]" />
+      <div className="h-1.5 bg-gradient-to-r from-[#0F1F38] via-[#2563EB] to-[#38BDF8]" />
 
       {/* Glass Navbar */}
-      <nav className="bg-white/85 backdrop-blur-md border-b border-pink-100 px-4 sm:px-6 py-3 flex flex-wrap justify-between items-center gap-3 sticky top-0 z-30 shadow-sm shadow-pink-900/5">
+      <nav className="bg-white/85 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 py-3 flex flex-wrap justify-between items-center gap-3 sticky top-0 z-30 shadow-sm shadow-slate-900/5">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={() => navigate('/dashboard')}
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#2D1B3D] hover:text-[#DB2777] hover:bg-pink-50 px-2.5 py-1.5 rounded-xl transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0F1F38] hover:text-blue-600 hover:bg-blue-50 px-2.5 py-1.5 rounded-xl transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             Dashboard
           </button>
-          <span className="h-6 w-px bg-pink-100" />
-          <BrandLogo variant="mark" className="w-9 h-9 ring-pink-200/80" />
+          <span className="h-6 w-px bg-slate-200" />
+          <BrandLogo variant="mark" className="w-9 h-9 ring-blue-200/80" />
           <div className="flex items-center gap-2">
             {project && (
-              <span className="font-mono text-xs font-bold bg-[#2D1B3D] text-yellow-200 px-2 py-0.5 rounded-md">
+              <span className="font-mono text-xs font-bold bg-[#0F1F38] text-sky-200 px-2 py-0.5 rounded-md">
                 {project.key}
               </span>
             )}
-            <span className="font-extrabold text-[#2D1B3D] text-sm sm:text-base">
+            <span className="font-extrabold text-[#0F1F38] text-sm sm:text-base">
               {project ? `${project.name} — Backlog` : 'Product Backlog'}
             </span>
           </div>
           {!canEdit && !loading && !loadError && (
-            <span className="text-[11px] font-bold bg-pink-50 text-pink-700 border border-pink-200 px-2.5 py-0.5 rounded-full">
+            <span className="text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-0.5 rounded-full">
               Read Only
             </span>
           )}
@@ -271,7 +271,7 @@ export default function ProductBacklog({ user }) {
 
         <div className="flex items-center gap-3">
           <div className="text-right hidden sm:block">
-            <p className="text-xs font-bold text-[#2D1B3D]">{user.name}</p>
+            <p className="text-xs font-bold text-[#0F1F38]">{user.name}</p>
             <p className="text-[11px] text-slate-500">{user.role}</p>
           </div>
           {canEdit && (
@@ -345,20 +345,20 @@ export default function ProductBacklog({ user }) {
 
             {/* Project Banner */}
             {project && (
-              <section className="relative rounded-2xl overflow-hidden mb-6 p-6 bg-gradient-to-r from-[#2D1B3D] via-[#BE185D] to-[#F59E0B] text-white shadow-xl shadow-pink-900/15">
+              <section className="relative rounded-2xl overflow-hidden mb-6 p-6 bg-gradient-to-r from-[#0F1F38] via-[#1E3A8A] to-[#0284C7] text-white shadow-xl shadow-slate-900/15">
                 <div className="pointer-events-none absolute inset-0 bg-agile-grid-light" aria-hidden="true" />
                 <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                   <div>
                     <div className="flex items-center gap-2 mb-1.5">
-                      <span className="font-mono text-xs font-bold bg-yellow-300/25 border border-yellow-200/40 text-yellow-100 px-2.5 py-0.5 rounded-md">
+                      <span className="font-mono text-xs font-bold bg-sky-400/25 border border-sky-200/40 text-sky-100 px-2.5 py-0.5 rounded-md">
                         {project.key}
                       </span>
-                      <span className="text-xs font-semibold text-pink-100">Product Backlog</span>
+                      <span className="text-xs font-semibold text-blue-100">Product Backlog</span>
                     </div>
                     <h1 className="text-2xl font-extrabold tracking-tight">{project.name}</h1>
-                    <div className="flex flex-wrap items-center gap-4 mt-2.5 text-xs text-pink-100/90">
+                    <div className="flex flex-wrap items-center gap-4 mt-2.5 text-xs text-blue-100/90">
                       <span className="inline-flex items-center gap-1.5">
-                        <ShieldCheck className="w-4 h-4 text-yellow-200" />
+                        <ShieldCheck className="w-4 h-4 text-sky-200" />
                         SM: <strong className="text-white">{project.scrumMasterId?.name || 'Not assigned'}</strong>
                       </span>
                       <span className="inline-flex items-center gap-1.5">
@@ -366,7 +366,7 @@ export default function ProductBacklog({ user }) {
                         Developers: <strong className="text-white">{project.developers?.length || 0}</strong>
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <Clock className="w-4 h-4 text-yellow-200" />
+                        <Clock className="w-4 h-4 text-sky-200" />
                         {project.sprintDurationWeeks || 2}-week sprints
                       </span>
                       <span>
@@ -381,9 +381,9 @@ export default function ProductBacklog({ user }) {
                         setEditingItem(null);
                         setIsModalOpen(true);
                       }}
-                      className="shrink-0 inline-flex items-center justify-center gap-2 bg-yellow-300 text-[#2D1B3D] hover:bg-yellow-200 font-extrabold text-sm px-4 py-2.5 rounded-xl shadow-lg shadow-pink-950/20 transition-all cursor-pointer"
+                      className="shrink-0 inline-flex items-center justify-center gap-2 bg-white text-[#0F1F38] hover:bg-sky-50 font-extrabold text-sm px-4 py-2.5 rounded-xl shadow-lg shadow-slate-950/20 transition-all cursor-pointer"
                     >
-                      <Plus className="w-4 h-4" />
+                      <Plus className="w-4 h-4 text-blue-600" />
                       Add User Story
                     </button>
                   )}
@@ -393,18 +393,18 @@ export default function ProductBacklog({ user }) {
 
             {/* Stats Row */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-              <div className="bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-pink-100 shadow-md shadow-pink-900/5 flex items-center justify-between">
+              <div className="bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-slate-200/80 shadow-md shadow-slate-900/5 flex items-center justify-between">
                 <div>
                   <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                     Total Stories
                   </p>
-                  <p className="text-2xl font-extrabold text-[#2D1B3D] mt-1">{stats.totalItems}</p>
+                  <p className="text-2xl font-extrabold text-[#0F1F38] mt-1">{stats.totalItems}</p>
                 </div>
-                <span className="p-2.5 bg-gradient-to-br from-pink-500 to-rose-600 text-white rounded-xl shadow-sm">
+                <span className="p-2.5 bg-gradient-to-br from-blue-600 to-indigo-600 text-white rounded-xl shadow-sm">
                   <ListTodo className="w-5 h-5" />
                 </span>
               </div>
-              <div className="bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-rose-100 shadow-md shadow-rose-900/5 flex items-center justify-between">
+              <div className="bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-rose-100 shadow-md shadow-slate-900/5 flex items-center justify-between">
                 <div>
                   <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                     High Priority
@@ -417,43 +417,43 @@ export default function ProductBacklog({ user }) {
                   <Flag className="w-5 h-5" />
                 </span>
               </div>
-              <div className="bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-teal-100 shadow-md shadow-teal-900/5 flex items-center justify-between">
+              <div className="bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-teal-100 shadow-md shadow-slate-900/5 flex items-center justify-between">
                 <div>
                   <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                     Ready
                   </p>
                   <p className="text-2xl font-extrabold text-teal-600 mt-1">{stats.readyCount}</p>
                 </div>
-                <span className="p-2.5 bg-gradient-to-br from-emerald-400 to-teal-500 text-white rounded-xl shadow-sm">
+                <span className="p-2.5 bg-gradient-to-br from-emerald-500 to-teal-500 text-white rounded-xl shadow-sm">
                   <CheckSquare className="w-5 h-5" />
                 </span>
               </div>
-              <div className="bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-yellow-200 shadow-md shadow-amber-900/5 flex items-center justify-between">
+              <div className="bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-sky-200/80 shadow-md shadow-slate-900/5 flex items-center justify-between">
                 <div>
                   <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                     Story Points
                   </p>
-                  <p className="text-2xl font-extrabold text-amber-600 mt-1">
+                  <p className="text-2xl font-extrabold text-sky-700 mt-1">
                     {stats.totalPoints}
                   </p>
                 </div>
-                <span className="p-2.5 bg-gradient-to-br from-yellow-400 to-amber-500 text-white rounded-xl shadow-sm">
+                <span className="p-2.5 bg-gradient-to-br from-sky-500 to-blue-600 text-white rounded-xl shadow-sm">
                   <Layers className="w-5 h-5" />
                 </span>
               </div>
             </div>
 
             {/* Filters & Controls */}
-            <div className="bg-white/90 backdrop-blur-sm rounded-2xl border border-pink-100 shadow-lg shadow-pink-900/5 overflow-hidden">
-              <div className="p-4 border-b border-pink-100/80 bg-gradient-to-r from-pink-50/80 via-white to-yellow-50/80 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <div className="bg-white/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 shadow-lg shadow-slate-900/5 overflow-hidden">
+              <div className="p-4 border-b border-slate-200/80 bg-gradient-to-r from-slate-50 via-white to-blue-50/70 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
                 <div className="relative w-full lg:w-72">
-                  <Search className="w-4 h-4 text-pink-500 absolute left-3 top-2.5" />
+                  <Search className="w-4 h-4 text-blue-500 absolute left-3 top-2.5" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search key, title, or tag..."
-                    className="w-full pl-9 pr-3 py-2 bg-white border border-pink-200/80 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-pink-400/40 focus:border-pink-400"
+                    className="w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/35 focus:border-blue-500"
                   />
                 </div>
 
@@ -504,7 +504,7 @@ export default function ProductBacklog({ user }) {
               {/* Backlog Items List */}
               {displayedItems.length === 0 ? (
                 <div className="p-12 text-center text-slate-500 text-sm">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-100 to-yellow-100 text-[#DB2777] flex items-center justify-center mx-auto mb-3">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-100 to-sky-100 text-blue-700 flex items-center justify-center mx-auto mb-3">
                     <ListTodo className="w-8 h-8" />
                   </div>
                   {items.length === 0 ? (
@@ -539,7 +539,7 @@ export default function ProductBacklog({ user }) {
                     return (
                       <div
                         key={item._id}
-                        className="relative pl-5 pr-4 py-4 hover:bg-pink-50/40 transition-colors"
+                        className="relative pl-5 pr-4 py-4 hover:bg-blue-50/35 transition-colors"
                       >
                         {/* Left Priority Accent Strip */}
                         <span
@@ -558,7 +558,7 @@ export default function ProductBacklog({ user }) {
                                   disabled={idx === 0}
                                   onClick={() => handleMoveItem(idx, -1)}
                                   title="Move up in priority"
-                                  className="p-1 text-slate-400 hover:text-[#DB2777] hover:bg-pink-100 disabled:opacity-30 disabled:hover:bg-transparent rounded-md cursor-pointer"
+                                  className="p-1 text-slate-400 hover:text-blue-600 hover:bg-blue-100 disabled:opacity-30 disabled:hover:bg-transparent rounded-md cursor-pointer"
                                 >
                                   <ArrowUp className="w-3.5 h-3.5" />
                                 </button>
@@ -567,7 +567,7 @@ export default function ProductBacklog({ user }) {
                                   disabled={idx === displayedItems.length - 1}
                                   onClick={() => handleMoveItem(idx, 1)}
                                   title="Move down in priority"
-                                  className="p-1 text-slate-400 hover:text-[#DB2777] hover:bg-pink-100 disabled:opacity-30 disabled:hover:bg-transparent rounded-md cursor-pointer"
+                                  className="p-1 text-slate-400 hover:text-blue-600 hover:bg-blue-100 disabled:opacity-30 disabled:hover:bg-transparent rounded-md cursor-pointer"
                                 >
                                   <ArrowDown className="w-3.5 h-3.5" />
                                 </button>
@@ -576,7 +576,7 @@ export default function ProductBacklog({ user }) {
 
                             <div className="min-w-0">
                               <div className="flex items-center flex-wrap gap-2">
-                                <span className="font-mono text-[11px] font-bold bg-[#2D1B3D] text-yellow-200 px-2 py-0.5 rounded-md">
+                                <span className="font-mono text-[11px] font-bold bg-[#0F1F38] text-sky-200 px-2 py-0.5 rounded-md">
                                   {item.storyKey}
                                 </span>
                                 <span
@@ -598,7 +598,7 @@ export default function ProductBacklog({ user }) {
                               <button
                                 type="button"
                                 onClick={() => toggleExpand(item._id)}
-                                className="mt-1.5 text-left font-bold text-sm text-[#2D1B3D] hover:text-[#DB2777] transition-colors cursor-pointer block"
+                                className="mt-1.5 text-left font-bold text-sm text-[#0F1F38] hover:text-blue-600 transition-colors cursor-pointer block"
                               >
                                 {item.title}
                               </button>
@@ -615,7 +615,7 @@ export default function ProductBacklog({ user }) {
                                 )}
                                 {item.tags?.length > 0 && (
                                   <span className="inline-flex items-center gap-1">
-                                    <Tag className="w-3 h-3 text-pink-500" />
+                                    <Tag className="w-3 h-3 text-blue-500" />
                                     {item.tags.join(', ')}
                                   </span>
                                 )}
@@ -648,7 +648,7 @@ export default function ProductBacklog({ user }) {
                               </span>
                             )}
 
-                            <span className="min-w-[54px] text-center text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-yellow-100 text-amber-900 border border-yellow-300">
+                            <span className="min-w-[54px] text-center text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-200">
                               {item.storyPoints !== null && item.storyPoints !== undefined
                                 ? `${item.storyPoints} pts`
                                 : '— pts'}
@@ -676,7 +676,7 @@ export default function ProductBacklog({ user }) {
                                     setIsModalOpen(true);
                                   }}
                                   title="Edit item"
-                                  className="p-1.5 text-slate-400 hover:text-pink-600 hover:bg-pink-50 rounded-lg cursor-pointer"
+                                  className="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg cursor-pointer"
                                 >
                                   <Pencil className="w-4 h-4" />
                                 </button>
@@ -729,7 +729,7 @@ export default function ProductBacklog({ user }) {
                                 {item.tags.map((tag) => (
                                   <span
                                     key={tag}
-                                    className="px-2.5 py-0.5 rounded-full bg-pink-50 text-pink-700 border border-pink-200 text-[11px] font-semibold"
+                                    className="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-semibold"
                                   >
                                     #{tag}
                                   </span>
@@ -762,17 +762,17 @@ export default function ProductBacklog({ user }) {
 
       {/* Delete Confirmation Modal */}
       {deletingItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#2D1B3D]/55 backdrop-blur-xs p-4">
-          <div className="bg-white rounded-2xl shadow-2xl border border-pink-100 max-w-md w-full p-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F1F38]/55 backdrop-blur-xs p-4">
+          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full p-6">
             <div className="flex items-start gap-3">
               <span className="p-2.5 bg-rose-100 text-rose-600 rounded-xl shrink-0">
                 <Trash2 className="w-5 h-5" />
               </span>
               <div>
-                <h3 className="font-extrabold text-[#2D1B3D] text-base">Delete Backlog Item</h3>
+                <h3 className="font-extrabold text-[#0F1F38] text-base">Delete Backlog Item</h3>
                 <p className="text-sm text-slate-600 mt-1">
                   Are you sure you want to delete{' '}
-                  <span className="font-bold text-[#2D1B3D]">{deletingItem.storyKey}</span>:{' '}
+                  <span className="font-bold text-[#0F1F38]">{deletingItem.storyKey}</span>:{' '}
                   {deletingItem.title}?
                 </p>
               </div>
